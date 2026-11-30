@@ -4,12 +4,12 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
+import java.util.Date;
+import java.util.List;
 
 @Entity
-@Table(name = "chats")
-public class Chat {
+@Table(name = "clientes")
+public class Client {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -17,21 +17,21 @@ public class Chat {
     private Integer id;
 
     @Getter @Setter
-    private LocalDate date;
+    private ClientCt category;
 
     @Getter @Setter
-    private LocalTime open_time;
+    private String name;
 
     @Getter @Setter
-    private LocalTime close_time;
+    private String cnpj;
 
     @Getter @Setter
-    private boolean open;
+    private String email;
 
     @Getter @Setter
-    @ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+    private Date created_at;
+
+    @Getter @Setter
+    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
     private Contact contact;
-
-    @Getter @Setter
-    private String synthesis;
 }

@@ -17,10 +17,11 @@ public class Contact {
     private Long id;
 
     @Getter @Setter
-    private String number;
+    @OneToOne(mappedBy = "contact")
+    private Client client;
 
     @Getter @Setter
-    private String name;
+    private String number;
 
     @Getter @Setter
     private String email;
