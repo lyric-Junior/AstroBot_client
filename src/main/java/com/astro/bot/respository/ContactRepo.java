@@ -11,6 +11,4 @@ public interface ContactRepo
     extends JpaRepository<Contact, Long> {
 
     List<Contact> findByNumberContaingIgnoreCase(String number);
-
-    List<Contact> findBy
 }
