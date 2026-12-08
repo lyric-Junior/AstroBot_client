@@ -15,7 +15,7 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Getter
-    private Integer id;
+    private int id;
 
     @Getter @Setter
     private String name;

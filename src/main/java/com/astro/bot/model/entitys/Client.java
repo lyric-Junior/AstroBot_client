@@ -14,7 +14,7 @@ public class Client {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Getter
-    private Integer id;
+    private int id;
 
     @Getter @Setter
     private ClientCt category;
