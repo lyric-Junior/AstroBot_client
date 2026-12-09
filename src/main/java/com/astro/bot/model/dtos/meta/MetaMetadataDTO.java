@@ -1,4 +1,4 @@
-package com.astro.bot.model.entitys.dto.meta;
+package com.astro.bot.model.dtos.meta;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;

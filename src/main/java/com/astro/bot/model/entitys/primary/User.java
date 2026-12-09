@@ -1,6 +1,7 @@
-package com.astro.bot.model.entitys;
+package com.astro.bot.model.entitys.primary;
 
-import com.astro.bot.model.entitys.kanban.Board;
+import com.astro.bot.model.entitys.kanban.primary.Board;
+import com.astro.bot.model.entitys.primary.sample.UserRole;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

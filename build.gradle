@@ -51,8 +51,8 @@ dependencies {
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 
 	//AI dependency
-	implementation 'org.springframework.ai:spring-ai-starter-model-openai'
-
+	//implementation 'org.springframework.ai:spring-ai-starter-model-openai'
+	implementation 'org.springframework.ai:spring-ai-starter-model-ollama'
 	//Annotation
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.projectlombok:lombok'

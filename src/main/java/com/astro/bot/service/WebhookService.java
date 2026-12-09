@@ -1,6 +1,6 @@
 package com.astro.bot.service;
 
-import com.astro.bot.model.entitys.dto.meta.*;
+import com.astro.bot.model.dtos.meta.*;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 

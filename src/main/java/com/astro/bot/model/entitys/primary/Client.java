@@ -1,11 +1,11 @@
-package com.astro.bot.model.entitys;
+package com.astro.bot.model.entitys.primary;
 
+import com.astro.bot.model.entitys.primary.sample.ClientCt;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.util.Date;
-import java.util.List;
 
 @Entity
 @Table(name = "clientes")

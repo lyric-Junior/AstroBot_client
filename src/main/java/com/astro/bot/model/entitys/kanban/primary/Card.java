@@ -1,4 +1,4 @@
-package com.astro.bot.model.entitys.kanban;
+package com.astro.bot.model.entitys.kanban.primary;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
@@ -25,6 +25,6 @@ public class Card {
     private String subtitle;
 
     @Getter @Setter
-    @OneToMany(mappedBy = "card")
-    private
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Board board;
 }

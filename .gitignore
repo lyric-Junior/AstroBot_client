@@ -36,3 +36,6 @@ out/
 ### VS Code ###
 .vscode/
 /.env
+
+##crypto
+/src/main/java/com/astro/bot/service/crypto/**

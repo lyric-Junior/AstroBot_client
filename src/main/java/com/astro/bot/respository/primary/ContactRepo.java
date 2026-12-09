@@ -1,6 +1,6 @@
-package com.astro.bot.respository;
+package com.astro.bot.respository.primary;
 
-import com.astro.bot.model.entitys.Contact;
+import com.astro.bot.model.entitys.primary.Contact;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

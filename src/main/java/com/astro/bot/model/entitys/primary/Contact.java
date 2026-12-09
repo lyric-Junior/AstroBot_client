@@ -1,4 +1,4 @@
-package com.astro.bot.model.entitys;
+package com.astro.bot.model.entitys.primary;
 
 import jakarta.persistence.*;
 import lombok.Getter;

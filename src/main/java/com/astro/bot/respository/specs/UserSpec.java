@@ -1,9 +1,7 @@
-package com.astro.bot.respository;
+package com.astro.bot.respository.specs;
 
-import com.astro.bot.model.entitys.User;
+import com.astro.bot.model.entitys.primary.User;
 import org.springframework.data.jpa.domain.Specification;
-
-import java.util.Locale;
 
 public class UserSpec {
 
@@ -17,5 +15,11 @@ public class UserSpec {
         return (root, query, cb) ->
                 cb.like(cb.lower(root.get("name")),
                         "%" + username.toLowerCase() + "%");
+    }
+
+    public static Specification<User> numeroContains(String number) {
+        return (root, query, cb) ->
+                cb.like(cb.lower(root.get("number")),
+                        "%" + number.toLowerCase() + "%");
     }
 }
