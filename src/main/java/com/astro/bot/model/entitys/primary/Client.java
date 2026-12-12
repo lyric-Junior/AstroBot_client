@@ -17,12 +17,15 @@ public class Client {
     private int id;
 
     @Getter @Setter
+    @Column(nullable = false)
     private ClientCt category;
 
     @Getter @Setter
+    @Column(nullable = false, length = 50)
     private String name;
 
     @Getter @Setter
+    @Column(nullable = false, length = 50)
     private String cnpj;
 
     @Getter @Setter

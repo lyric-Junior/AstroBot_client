@@ -1,6 +1,7 @@
 package com.astro.bot.model.entitys.kanban.elements;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -16,10 +17,9 @@ public class Document {
     private UUID id;
 
     @Getter @Setter
-    @Lob
+    @Size(min = 5, max = 60)
+    private String name;
+
+    @Getter @Setter
     private Blob file;
-
-
-
-
 }

@@ -19,6 +19,9 @@ public class CryptoService {
     private static final int NONCE_LENGTH = 12;
     private static final int TAG_LENGTH = 128;
 
+    @Value("${astro.crypto.service.encryption-algorithm}")
+    private String ENCRYPTION_ALGORITHM;
+
     @Autowired
     private SecretKeySpec secretKey;
     @Autowired
@@ -93,9 +96,22 @@ public class CryptoService {
             buffer.get(encrypted);
 
             Cipher cipher = Cipher
-                    .getInstance("AES/GCM/NoPadding");
+                    .getInstance(ENCRYPTION_ALGORITHM);
 
-            cipher.init
+            cipher.init(
+                    Cipher.DECRYPT_MODE,
+                    secretKey,
+                    new GCMParameterSpec(TAG_LENGTH, nonce)
+            );
+
+            byte[] decrypted = cipher.doFinal(encrypted);
+
+            return new String(decrypted, StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            throw new
+                    IllegalStateException(
+                            "Decryption failed!", e
+            );
         }
     }
 }
