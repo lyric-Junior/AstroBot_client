@@ -1,8 +1,8 @@
 package com.astro.bot.service;
 
 import com.astro.bot.model.dtos.meta.*;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
 
 import lombok.SneakyThrows;
 import org.springframework.beans.factory.annotation.Value;
@@ -32,7 +32,7 @@ public class WebhookService {
     public boolean processWebhook(
             byte[] payload,
             String signature
-    ) throws JsonProcessingException{
+    ) throws JacksonException{
 
         if (!isValidSignature(payload, signature)) {
             return false;

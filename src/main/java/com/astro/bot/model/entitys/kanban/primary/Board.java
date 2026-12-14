@@ -2,6 +2,7 @@ package com.astro.bot.model.entitys.kanban.primary;
 
 import com.astro.bot.model.entitys.primary.User;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -16,6 +17,7 @@ public class Board {
     private Integer id;
 
     @Getter @Setter
+    @NotNull
     private String title;
 
     @Getter @Setter
