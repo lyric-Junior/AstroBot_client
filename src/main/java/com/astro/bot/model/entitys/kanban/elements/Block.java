@@ -6,15 +6,17 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+import tools.jackson.databind.JsonNode;
 
 import java.util.UUID;
 
 @Entity
 @Table(name = "blocks")
-public class BlockDTO {
+public class Block {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Getter
     private UUID id;
 
     @Getter @Setter
@@ -25,6 +27,7 @@ public class BlockDTO {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "JSON")
     @Getter @Setter
-    private BlockData data;
+    private JsonNode data;
+
 
 }

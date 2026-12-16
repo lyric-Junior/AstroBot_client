@@ -1,4 +1,4 @@
-package com.astro.bot.model.entitys.kanban.elements.blocks.richtext;
+package com.astro.bot.model.dtos.kanban.blocks.richtext;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -6,5 +6,5 @@ import lombok.Setter;
 @Getter @Setter
 public class MarkDTO {
 
-    @Getter
+    private MarkType type;
 }

@@ -1,6 +1,6 @@
 package com.astro.bot.model.entitys.kanban.primary;
 
-import com.astro.bot.model.entitys.kanban.elements.BlockDTO;
+import com.astro.bot.model.entitys.kanban.elements.Block;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -27,5 +27,5 @@ public class CardContent {
             orphanRemoval = true,
             mappedBy = "cardContent"
     )
-    private List<BlockDTO> blocks;
+    private List<Block> blocks;
 }

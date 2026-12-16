@@ -1,6 +1,6 @@
-package com.astro.bot.model.entitys.kanban.elements.blocks;
+package com.astro.bot.model.dtos.kanban.blocks;
 
-import com.astro.bot.model.entitys.kanban.elements.blocks.richtext.RichTextDTO;
+import com.astro.bot.model.dtos.kanban.blocks.richtext.RichTextDTO;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import lombok.Getter;
