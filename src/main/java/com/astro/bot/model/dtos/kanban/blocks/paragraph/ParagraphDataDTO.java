@@ -1,6 +1,6 @@
 package com.astro.bot.model.dtos.kanban.blocks.paragraph;
 
-import com.astro.bot.model.dtos.kanban.blocks.BlockDataDTO;
+import com.astro.bot.model.dtos.kanban.BlockDTO;
 import com.astro.bot.model.dtos.kanban.blocks.richtext.RichTextDTO;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -12,7 +12,7 @@ import lombok.Setter;
 import java.util.List;
 
 @Getter @Setter
-public class ParagraphDataDTO extends BlockDataDTO {
+public class ParagraphDataDTO extends BlockDTO.BlockDataDTO {
 
     @NotNull
     @Valid

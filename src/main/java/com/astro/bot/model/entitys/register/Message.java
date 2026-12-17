@@ -3,7 +3,11 @@ package com.astro.bot.model.entitys.register;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.SourceType;
+import org.hibernate.annotations.UpdateTimestamp;
 
+import java.sql.Timestamp;
 import java.util.UUID;
 
 @Entity
@@ -18,5 +22,17 @@ public class Message {
     @ManyToOne(fetch = FetchType.LAZY)
     private Chat chat;
 
+    @Getter @Setter
+    @ManyToOne(fetch = FetchType.LAZY)
+    private String message;
+
+    @Getter
+    @CreationTimestamp(source = SourceType.VM)
+    @Column(updatable = false, nullable = false)
+    private Timestamp openTime;
+
+    @Getter
+    @UpdateTimestamp(source = SourceType.DB)
+    private Timestamp lastUpdate;
 
 }

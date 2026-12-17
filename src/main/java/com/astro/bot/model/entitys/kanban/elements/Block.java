@@ -1,6 +1,7 @@
 package com.astro.bot.model.entitys.kanban.elements;
 
 import com.astro.bot.model.entitys.kanban.primary.CardContent;
+import com.astro.bot.model.entitys.primary.User;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -23,6 +24,16 @@ public class Block {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "card_id")
     private CardContent cardContent;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @Getter @Setter
+    private User owner;
+
+    @Getter @Setter
+    @ManyToOne(
+            fetch = FetchType.LAZY
+    )
+    private Document document;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "JSON")

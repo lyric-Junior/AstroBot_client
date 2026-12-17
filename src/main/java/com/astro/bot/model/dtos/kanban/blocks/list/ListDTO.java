@@ -11,11 +11,12 @@ import lombok.Setter;
         property = "type"
 )
 @JsonSubTypes({
-        @JsonSubTypes.Type(value = OListData.class, name = "ordered")
+        @JsonSubTypes.Type(value = OListData.class, name = "ORDERED"),
+        @JsonSubTypes.Type(value = UListData.class, name = "UNORDERED"),
+        @JsonSubTypes.Type(value = AListItem.class, name = "ALPHABETIC")
 })
 public abstract class ListDTO {
 
     @Getter @Setter
     private ListStyle type;
-
 }

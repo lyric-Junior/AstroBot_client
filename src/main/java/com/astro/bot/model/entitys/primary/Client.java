@@ -1,11 +1,17 @@
 package com.astro.bot.model.entitys.primary;
 
 import com.astro.bot.model.entitys.primary.sample.ClientCt;
+import com.astro.bot.service.crypto.CryptoConverter;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.SourceType;
+import org.hibernate.annotations.UpdateTimestamp;
 
-import java.util.Date;
+import java.sql.Timestamp;
 
 @Entity
 @Table(name = "clientes")
@@ -25,16 +31,42 @@ public class Client {
     private String name;
 
     @Getter @Setter
-    @Column(nullable = false, length = 50)
+    @OneToOne(
+            fetch = FetchType.EAGER,
+            cascade = CascadeType.PERSIST
+    )
+    private Contact contact;
+
+    @Getter @Setter
+    @NotBlank
+    @Column(nullable = false, length = 255)
+    @Convert(converter = CryptoConverter.class)
+    @Pattern(
+            regexp = "^\\d{11}$",
+            message = "CPF deve conter exatamente 11 dígitos"
+    )
+    private String cpf;
+
+    @Getter @Setter
+    @Column(nullable = false, length = 255)
+    @Convert(converter = CryptoConverter.class)
+    @Pattern(
+            regexp = "^\\d{14}$",
+            message = "CNPJ deve conter exatamente 14 dígitos"
+    )
     private String cnpj;
 
     @Getter @Setter
+    @NotBlank
+    @Column(length = 50, nullable = false)
     private String email;
 
-    @Getter @Setter
-    private Date created_at;
+    @Getter
+    @CreationTimestamp(source = SourceType.DB)
+    private Timestamp created_at;
 
-    @Getter @Setter
-    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
-    private Contact contact;
+    @Getter
+    @UpdateTimestamp(source = SourceType.DB)
+    private Timestamp updated_at;
+
 }

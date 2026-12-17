@@ -1,11 +1,13 @@
 package com.astro.bot.model.entitys.primary;
 
+import com.astro.bot.model.entitys.register.Chat;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -19,19 +21,20 @@ public class Contact {
 
     @Getter @Setter
     @OneToOne(mappedBy = "contact")
+    @NotNull
     private Client client;
 
     @Getter @Setter
+    @NotNull
+    @Column(nullable = false, length = 20)
+    @Pattern(
+            regexp = "^\\+[1-9]\\d{1,14}$",
+            message = "Número de telefone inválido. Utilize o padrão internacional."
+    )
     private String number;
 
     @Getter @Setter
-    private String email;
-
-    @Getter @Setter
-    private String cnpj;
-
-    @Getter @Setter
     @OneToMany(mappedBy = "contato")
-    private Set<Integer> chats = new HashSet<>();
+    private List<Chat> indexedChats;
 
 }

@@ -63,6 +63,7 @@ public class CryptoService {
             );
 
             ByteBuffer buffer = ByteBuffer.allocate(nonce.length + encrypted.length);
+            buffer.put(nonce).put(encrypted);
 
             return "v1:" + Base64.getEncoder().encodeToString(buffer.array());
         } catch (Exception e) {
@@ -72,7 +73,7 @@ public class CryptoService {
 
     public String decrypt(String value) {
         //Verify for empty ou blank Strings
-        if (value == null | value.isBlank()) {
+        if (value == null || value.isBlank()) {
             throw new IllegalArgumentException("Value cannot be null or blank");
         }
         try {

@@ -3,11 +3,14 @@ package com.astro.bot.model.entitys.primary;
 import com.astro.bot.model.entitys.kanban.primary.Board;
 import com.astro.bot.model.entitys.primary.sample.UserRole;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.List;
 
 @Entity
 @Table(name = "users")
@@ -19,18 +22,27 @@ public class User {
     private int id;
 
     @Getter @Setter
+    @NotNull
     private String name;
 
     @Getter @Setter
+    @NotNull
     private String cpf;
 
     @Getter @Setter
     @OneToMany(mappedBy = "owner")
-    private Set<Board> boards = new HashSet<>();
+    private List<Board> boards;
 
     @Getter @Setter
+    @NotNull
     private UserRole role;
 
     @Getter @Setter
+    @NotNull @NotBlank
+    @Size(min = 11, max = 20)
+    @Pattern(
+            regexp = "^\\+[1-9]\\d{1,14}$",
+            message = "Número de telefone inválido. Utilize o padrão internacional."
+    )
     private String number;
 }

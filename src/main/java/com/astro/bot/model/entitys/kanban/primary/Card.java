@@ -1,5 +1,6 @@
 package com.astro.bot.model.entitys.kanban.primary;
 
+import com.astro.bot.model.entitys.primary.User;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -32,6 +33,10 @@ public class Card {
     @ManyToOne(fetch = FetchType.LAZY)
     @NotNull
     private Board board;
+
+    @Getter @Setter
+    @ManyToOne(fetch = FetchType.LAZY)
+    private User owner;
 
     @Getter @Setter
     @OneToOne(
