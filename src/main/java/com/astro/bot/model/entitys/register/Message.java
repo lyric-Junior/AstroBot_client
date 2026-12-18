@@ -8,6 +8,7 @@ import org.hibernate.annotations.SourceType;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
@@ -26,10 +27,13 @@ public class Message {
     @ManyToOne(fetch = FetchType.LAZY)
     private String message;
 
+    @Getter @Setter
+    private LocalDateTime receivedAt;
+
     @Getter
     @CreationTimestamp(source = SourceType.VM)
     @Column(updatable = false, nullable = false)
-    private Timestamp openTime;
+    private Timestamp createdAt;
 
     @Getter
     @UpdateTimestamp(source = SourceType.DB)

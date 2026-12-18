@@ -59,6 +59,9 @@ dependencies {
 	testCompileOnly 'org.projectlombok:lombok'
 	testAnnotationProcessor 'org.projectlombok:lombok'
 
+	//Deterministic dependency
+	implementation 'com.google.crypto.tink:tink:1.24.0'
+
 	//JUnit testRuntime
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 

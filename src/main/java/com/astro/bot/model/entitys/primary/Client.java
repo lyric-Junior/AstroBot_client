@@ -20,7 +20,7 @@ public class Client {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Getter
-    private int id;
+    private Integer id;
 
     @Getter @Setter
     @Column(nullable = false)

@@ -8,5 +8,5 @@ import java.util.UUID;
 
 @Repository
 public interface ClientRepo
-    extends JpaRepository<Client, UUID> {
+    extends JpaRepository<Client, Integer> {
 }

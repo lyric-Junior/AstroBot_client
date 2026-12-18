@@ -12,6 +12,6 @@ import java.util.UUID;
 public interface ChatRepo
     extends JpaRepository<Chat, UUID>, JpaSpecificationExecutor<Chat> {
 
-    List<Chat> findByUserId(UUID userId);
+    List<Chat> findByContactId(UUID id);
 
 }

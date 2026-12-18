@@ -1,4 +1,4 @@
-package com.astro.bot.service;
+package com.astro.bot.service.meta;
 
 import com.astro.bot.model.dtos.meta.*;
 import tools.jackson.databind.ObjectMapper;
@@ -105,6 +105,7 @@ public class WebhookService {
     }
 
     private void processMessage(MetaMessageDTO messageDTO) {
+
 
     }
 }

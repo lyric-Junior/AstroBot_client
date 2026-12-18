@@ -23,6 +23,7 @@ public class Board {
     @Getter @Setter
     private String subtitle;
 
+    @Getter
     @OneToMany(
             cascade = CascadeType.PERSIST,
             fetch = FetchType.LAZY, mappedBy = "board",
