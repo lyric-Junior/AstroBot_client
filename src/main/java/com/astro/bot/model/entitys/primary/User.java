@@ -1,6 +1,7 @@
 package com.astro.bot.model.entitys.primary;
 
 import com.astro.bot.model.entitys.kanban.primary.Board;
+import com.astro.bot.model.entitys.notify.Notification;
 import com.astro.bot.model.entitys.primary.sample.UserRole;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -19,7 +20,7 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Getter
-    private int id;
+    private Integer id;
 
     @Getter @Setter
     @NotNull
@@ -45,4 +46,8 @@ public class User {
             message = "Número de telefone inválido. Utilize o padrão internacional."
     )
     private String number;
+
+    @Getter @Setter
+    @OneToMany(mappedBy = "owner", cascade = CascadeType.PERSIST)
+    private List<Notification> notifications;
 }

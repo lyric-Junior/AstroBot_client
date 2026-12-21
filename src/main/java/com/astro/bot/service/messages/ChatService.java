@@ -102,7 +102,15 @@ public class ChatService {
         }
 
         Chat chat = chatRepo.findById(chatId)
-                .orElseThrow(() -> new IllegalArgumentException("The chat could not be "))
+                .orElseThrow(() -> new IllegalArgumentException("The chat could not be "));
+        //Verify for illegalState
+        if (chat.isActive() && chat.isAutomaticReponse()) {
+            chat.setAutomaticReponse(false);
+
+        }
     }
+
+
+
 
 }

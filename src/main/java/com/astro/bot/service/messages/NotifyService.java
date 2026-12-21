@@ -1,0 +1,77 @@
+package com.astro.bot.service.messages;
+
+import com.astro.bot.model.dtos.notify.NotifyDTO;
+import com.astro.bot.model.dtos.notify.ReferenceDTO;
+import com.astro.bot.model.entitys.notify.Notification;
+import com.astro.bot.model.entitys.primary.User;
+import com.astro.bot.respository.kanban.*;
+import com.astro.bot.respository.primary.UserRepo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+public class NotifyService {
+
+    @Autowired
+    private NotificationRepo notifyRepo;
+
+    @Autowired
+    private UserRepo userRepo;
+
+    @Autowired
+    private ReferenceValidation refValidation;
+
+    public List<NotifyDTO> listAll() {
+        return notifyRepo.findAll()
+                .stream()
+                .map(this :: convertDTO)
+                .collect(Collectors.toUnmodifiableList());
+    }
+
+    public void notifyUser(Integer userId, NotifyDTO dto, List<ReferenceDTO> references) {
+        //Verify user
+        User user = userRepo.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("The user could not be found!"));
+        boolean note = notifyRepo.existsById(dto.getId());
+
+        //Verify for
+        if (!note) {
+            Notification newNote = new Notification();
+
+            newNote.setOwner(user);
+            newNote.setTitle(dto.getTitle());
+            newNote.setDescription(dto.getDescription());
+            newNote.setType(dto.getType());
+
+            refValidation.areValid(references);
+
+            newNote.setReferences(references);
+            //Persist
+            notifyRepo.save(newNote);
+        }
+    }
+
+    //Exclude notification
+    public void deleteNotify(Integer notifyId) {
+        Notification dbNote = notifyRepo.findById(notifyId)
+                .orElseThrow(() -> new IllegalArgumentException("The notification could not be found!"));
+
+
+    }
+
+    private NotifyDTO convertDTO(Notification notify) {
+        NotifyDTO dto = new NotifyDTO();
+
+        //Properties settings
+        dto.setId(notify.getId());
+        dto.setTitle(notify.getTitle());
+        dto.setDescription(notify.getDescription());
+        dto.setType(notify.getType());
+        dto.setUserId(notify.getOwner().getId());
+
+        return dto;
+    }
+}

@@ -1,5 +1,6 @@
 package com.astro.bot.model.entitys.kanban.elements;
 
+import com.astro.bot.model.entitys.kanban.elements.sample.FileType;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -24,12 +25,15 @@ public class Document {
     private String name;
 
     @Getter @Setter
+    private FileType type;
+
+    @Getter @Setter
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "document")
     private List<Block> indexedBlocks;
 
     @Getter @Setter
     @NotNull
-    private byte[] file;
+    private byte[] data;
 
 
 }
