@@ -26,8 +26,11 @@ public class NotifyDTO {
     @NotNull
     private NotifyType type;
 
+    @Getter @Setter
+    @Valid
+    private List<ReferenceDTO> references;
+
     @NotNull
     private String description;
 
-    private String referenceId;
 }

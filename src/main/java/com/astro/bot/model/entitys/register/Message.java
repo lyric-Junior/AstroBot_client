@@ -1,6 +1,7 @@
 package com.astro.bot.model.entitys.register;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
@@ -25,6 +26,7 @@ public class Message {
 
     @Getter @Setter
     @ManyToOne(fetch = FetchType.LAZY)
+    @Size(min = 1, max = 4096)
     private String message;
 
     @Getter @Setter

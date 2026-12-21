@@ -1,11 +1,11 @@
 package com.astro.bot.service.messages;
 
 import com.astro.bot.model.dtos.notify.ReferenceDTO;
-import com.astro.bot.model.dtos.notify.ReferenceType;
 import com.astro.bot.respository.kanban.BlockRepo;
 import com.astro.bot.respository.kanban.BoardRepo;
 import com.astro.bot.respository.kanban.CardRepository;
 import com.astro.bot.respository.kanban.DocumentRepo;
+import com.astro.bot.respository.register.ChatRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,38 +28,31 @@ public class ReferenceValidation {
     @Autowired
     private DocumentRepo documentRepo;
 
+    @Autowired
+    private ChatRepo chatRepo;
+
     @Transactional(readOnly = true)
-    public boolean areValid(List<ReferenceDTO> references) {
-        //Verify references
-        references.forEach(referenceDTO -> {
+    public void areValid(List<ReferenceDTO> references) {
 
-            //EachType
-            if (referenceDTO.getType() == ReferenceType.BLOCK) {
-                boolean exists = blockRepo.existsById(UUID.fromString(referenceDTO.getReferenceId()));
-                if (!exists) {
-                    throw new IllegalArgumentException("The indexed Block could not be found!");
-                }
+        for (ReferenceDTO reference : references) {
+            boolean exists = switch (reference.getType()) {
+                case BLOCK ->
+                        blockRepo.existsById(UUID.fromString(reference.getReferenceId()));
+                case BOARD ->
+                        boardRepo.existsById(Integer.valueOf(reference.getReferenceId()));
+                case CARD ->
+                        cardRepo.existsById(Integer.valueOf(reference.getReferenceId()));
+                case DOCUMENT ->
+                        documentRepo.existsById(UUID.fromString(reference.getReferenceId()));
+                case CHAT ->
+                    chatRepo.existsById(UUID.fromString(reference.getReferenceId()));
+            };
+            //
+            if (!exists) {
+                throw new IllegalArgumentException(
+                        "The indexed " + reference.getType() + " could not be found!"
+                );
             }
-            if (referenceDTO.getType() == ReferenceType.BOARD) {
-                boolean exists = boardRepo.existsById(Integer.valueOf(referenceDTO.getReferenceId()));
-                if (!exists) {
-                    throw new IllegalArgumentException("The indexed Board could not be found!");
-                }
-            }
-            if (referenceDTO.getType() == ReferenceType.CARD) {
-                boolean exists = cardRepo.existsById(Integer.valueOf(referenceDTO.getReferenceId()));
-                if (!exists) {
-                    throw new IllegalArgumentException("The indexed Card could not be found!");
-                }
-            }
-            if (referenceDTO.getType() == ReferenceType.DOCUMENT) {
-                boolean exists = documentRepo.existsById(UUID.fromString(referenceDTO.getReferenceId()));
-                if (!exists) {
-                    throw new IllegalArgumentException("The indexed Document could not be found!");
-                }
-            }
-        });
-
-        return true;
+        }
     }
 }

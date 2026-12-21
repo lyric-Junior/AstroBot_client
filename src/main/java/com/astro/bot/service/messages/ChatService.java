@@ -1,8 +1,14 @@
 package com.astro.bot.service.messages;
 
+import com.astro.bot.model.dtos.notify.NotifyDTO;
+import com.astro.bot.model.dtos.notify.ReferenceDTO;
+import com.astro.bot.model.dtos.notify.ReferenceType;
 import com.astro.bot.model.dtos.register.ChatDTO;
+import com.astro.bot.model.entitys.notify.Notification;
+import com.astro.bot.model.entitys.notify.NotifyType;
 import com.astro.bot.model.entitys.primary.Client;
 import com.astro.bot.model.entitys.primary.Contact;
+import com.astro.bot.model.entitys.primary.sample.UserRole;
 import com.astro.bot.model.entitys.register.Chat;
 import com.astro.bot.model.entitys.register.Message;
 import com.astro.bot.respository.primary.ClientRepo;
@@ -18,6 +24,10 @@ import java.util.UUID;
 
 @Service
 public class ChatService {
+
+    //Notification service
+    @Autowired
+    private NotifyService notifyService;
 
     //Repositories injections
     @Autowired
@@ -95,7 +105,7 @@ public class ChatService {
     }
 
     @Transactional
-    private void askForHuman(UUID chatId) {
+    private void askForHuman(UUID chatId, UserRole group) {
         //Verify for null string
         if (chatId.toString().isEmpty()) {
             throw new IllegalArgumentException("Invalid data!");
@@ -103,14 +113,42 @@ public class ChatService {
 
         Chat chat = chatRepo.findById(chatId)
                 .orElseThrow(() -> new IllegalArgumentException("The chat could not be "));
+        //Create notify references
+        ReferenceDTO index = new ReferenceDTO();
+
+        index.setType(ReferenceType.CHAT);
+        index.setReferenceId(chat.getId().toString());
+
+        //Create notify
+        Notification notify = new Notification();
+
+        notify.setTitle("A support member is required to chat!");
+        notify.setDescription("This chat requested for human support!");
+        notify.setType(NotifyType.ACTION);
+        notify.getReferences().add(index);
+
         //Verify for illegalState
         if (chat.isActive() && chat.isAutomaticReponse()) {
             chat.setAutomaticReponse(false);
-
+            notifyService.notifyAllGroup(converNoteDTO(notify), group);
+        } else {
+            throw new IllegalArgumentException("The chat is already waiting support!");
         }
     }
 
+    //Private conversion method
+    private NotifyDTO converNoteDTO(Notification note) {
+        NotifyDTO dto = new NotifyDTO();
 
+        dto.setId(note.getId());
+        dto.setTitle(note.getTitle());
+        dto.setDescription(note.getDescription());
+        dto.setReferences(note.getReferences());
+        dto.setType(note.getType());
+        if (note.getOwner() != null) {
+            dto.setUserId(note.getOwner().getId());
+        }
+        return dto;
 
-
+    }
 }

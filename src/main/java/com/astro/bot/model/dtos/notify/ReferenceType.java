@@ -4,5 +4,7 @@ public enum ReferenceType {
     BLOCK,
     CARD,
     BOARD,
-    DOCUMENT
+    DOCUMENT,
+    //Messaging elements
+    CHAT
 }

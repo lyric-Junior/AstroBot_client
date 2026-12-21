@@ -1,9 +1,9 @@
 package com.astro.bot.service.messages;
 
 import com.astro.bot.model.dtos.notify.NotifyDTO;
-import com.astro.bot.model.dtos.notify.ReferenceDTO;
 import com.astro.bot.model.entitys.notify.Notification;
 import com.astro.bot.model.entitys.primary.User;
+import com.astro.bot.model.entitys.primary.sample.UserRole;
 import com.astro.bot.respository.kanban.*;
 import com.astro.bot.respository.primary.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,10 +28,10 @@ public class NotifyService {
         return notifyRepo.findAll()
                 .stream()
                 .map(this :: convertDTO)
-                .collect(Collectors.toUnmodifiableList());
+                .collect(Collectors.toList());
     }
 
-    public void notifyUser(Integer userId, NotifyDTO dto, List<ReferenceDTO> references) {
+    public void notifyUser(Integer userId, NotifyDTO dto) {
         //Verify user
         User user = userRepo.findById(userId)
                 .orElseThrow(() -> new IllegalArgumentException("The user could not be found!"));
@@ -46,9 +46,9 @@ public class NotifyService {
             newNote.setDescription(dto.getDescription());
             newNote.setType(dto.getType());
 
-            refValidation.areValid(references);
+            refValidation.areValid(dto.getReferences());
 
-            newNote.setReferences(references);
+            newNote.setReferences(dto.getReferences());
             //Persist
             notifyRepo.save(newNote);
         }
@@ -59,7 +59,26 @@ public class NotifyService {
         Notification dbNote = notifyRepo.findById(notifyId)
                 .orElseThrow(() -> new IllegalArgumentException("The notification could not be found!"));
 
+        notifyRepo.delete(dbNote);
+    }
 
+    //Notify all support team
+    public void notifyAllGroup(NotifyDTO dto, UserRole group) {
+
+        //Support users
+        Notification notify = new Notification();
+        notify.setTitle(dto.getTitle());
+        notify.setDescription(dto.getDescription());
+        notify.setType(dto.getType());
+        notify.setGroup(group);
+        notify.setOwner(null);
+
+        //Validate
+        refValidation.areValid(dto.getReferences());
+        notify.setReferences(dto.getReferences());
+
+        //PERSIST
+        notifyRepo.save(notify);
     }
 
     private NotifyDTO convertDTO(Notification notify) {

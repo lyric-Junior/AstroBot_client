@@ -45,7 +45,6 @@ public class MessageService {
                 //Persist
                 chat.addMessage(newMessage);
             }
-
         });
     }
 }
