@@ -3,11 +3,9 @@ package com.astro.bot.model.entitys.primary;
 import com.astro.bot.model.entitys.kanban.primary.Board;
 import com.astro.bot.model.entitys.notify.Notification;
 import com.astro.bot.model.entitys.primary.sample.UserRole;
+import com.astro.bot.service.crypto.CryptoConverter;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -28,7 +26,16 @@ public class User {
 
     @Getter @Setter
     @NotNull
+    @Convert(converter = CryptoConverter.class)
     private String cpf;
+
+    @Getter @Setter
+    @Email(message = "Invalid email!")
+    private String email;
+
+    @Getter @Setter
+    @NotNull @NotBlank
+    private String password;
 
     @Getter @Setter
     @OneToMany(mappedBy = "owner")

@@ -10,6 +10,7 @@ import com.astro.bot.model.entitys.primary.Client;
 import com.astro.bot.model.entitys.primary.Contact;
 import com.astro.bot.model.entitys.primary.sample.UserRole;
 import com.astro.bot.model.entitys.register.Chat;
+import com.astro.bot.model.entitys.register.ChatStatus;
 import com.astro.bot.model.entitys.register.Message;
 import com.astro.bot.respository.primary.ClientRepo;
 import com.astro.bot.respository.primary.ContactRepo;
@@ -66,7 +67,7 @@ public class ChatService {
                 .orElseThrow(() -> new IllegalArgumentException("The contact could not be found!"));
 
         Chat chat = new Chat();
-        chat.setActive(true);
+        chat.setStatus(ChatStatus.HUMAN_RESPONSE);
         chat.setContact(contact);
 
         if (!dto.getClientId().toString().isEmpty()) {
@@ -128,8 +129,8 @@ public class ChatService {
         notify.getReferences().add(index);
 
         //Verify for illegalState
-        if (chat.isActive() && chat.isAutomaticReponse()) {
-            chat.setAutomaticReponse(false);
+        if (chat.getStatus() == ChatStatus.HUMAN_RESPONSE || chat.getStatus().equals(ChatStatus.BOT_PAUSED)) {
+            chat.setStatus(ChatStatus.HUMAN_RESPONSE);
             notifyService.notifyAllGroup(converNoteDTO(notify), group);
         } else {
             throw new IllegalArgumentException("The chat is already waiting support!");

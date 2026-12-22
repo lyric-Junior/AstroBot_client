@@ -38,10 +38,8 @@ public class Chat {
     private User owner;
 
     @Getter @Setter
-    private boolean active;
-
-    @Getter @Setter
-    private boolean automaticReponse;
+    @Enumerated(EnumType.STRING)
+    private ChatStatus status;
 
     @Getter @Setter
     @Column(length = 400)

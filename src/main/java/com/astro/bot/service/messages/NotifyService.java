@@ -62,6 +62,23 @@ public class NotifyService {
         notifyRepo.delete(dbNote);
     }
 
+    //Notify all users
+    public void notifyAllUsers(NotifyDTO dto) {
+        //Validate references
+        refValidation.areValid(dto.getReferences());
+
+        Notification newNote = new Notification();
+
+        newNote.setTitle(dto.getTitle());
+        newNote.setDescription(dto.getDescription());
+        newNote.setType(dto.getType());
+        newNote.setOwner(null);
+        newNote.setGroup(null);
+        newNote.setReferences(dto.getReferences());
+
+        notifyRepo.save(newNote);
+    }
+
     //Notify all support team
     public void notifyAllGroup(NotifyDTO dto, UserRole group) {
 

@@ -1,5 +1,6 @@
 package com.astro.bot.model.entitys.register;
 
+import com.astro.bot.model.entitys.primary.Contact;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
@@ -19,6 +20,9 @@ public class Message {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Getter
     private UUID id;
+
+    @Getter @Setter
+    private Contact owner;
 
     @Getter @Setter
     @ManyToOne(fetch = FetchType.LAZY)

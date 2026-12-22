@@ -17,7 +17,8 @@ public class UserService {
 
     //User filtered and general listing
     public User findById(int id) {
-        return userRepo.findOneById(id);
+        return userRepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("The user could not be found!"));
     }
 
     public List<User> findUsingFilter(String username, String numero, String email) {

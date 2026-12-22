@@ -14,4 +14,6 @@ public interface UserRepo
 
     List<User> findByRole(UserRole role);
 
+    User findByEmail(String email);
+
 }

@@ -15,8 +15,7 @@ public class NotifyDTO {
     
     @NotNull
     private Integer id;
-    
-    @NotNull
+
     private Integer userId;
 
     @NotNull
