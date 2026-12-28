@@ -9,6 +9,7 @@ import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -28,6 +29,10 @@ public class User {
     @NotNull
     @Convert(converter = CryptoConverter.class)
     private String cpf;
+
+    @Getter @Setter
+    @NotNull @NotBlank
+    private LocalDateTime birthday;
 
     @Getter @Setter
     @Email(message = "Invalid email!")

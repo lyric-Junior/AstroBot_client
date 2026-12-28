@@ -27,9 +27,9 @@ public class ClientService {
                 .collect(Collectors.toList());
     }
 
-//    public List<ClientDTO> filteredList(String name, String email, String CNPJ) {
-//
-//    }
+    public List<ClientDTO> filteredList(String name, String email, String CNPJ) {
+
+    }
 
     private ClientDTO convertClientDTO(Client client) {
         ClientDTO dto = new ClientDTO();

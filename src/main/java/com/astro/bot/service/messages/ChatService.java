@@ -137,13 +137,11 @@ public class ChatService {
         }
     }
 
+    //Status changing
     public void changeStatus(UUID chatId, ChatStatus status) {
 
-        Chat chat = chatRepo.findById(chatId)
-                .orElseThrow(() -> new IllegalArgumentException("Invalid data!"));
-
-        chat.setStatus(status);
-        chatRepo.save(chat);
+        //Verify if chat exists
+        Chat chat = findById(chatId);
     }
 
     //Private conversion method

@@ -12,6 +12,7 @@ import org.hibernate.annotations.SourceType;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Entity
 @Table(name = "chats")
@@ -20,7 +21,7 @@ public class Chat {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Getter
-    private Integer id;
+    private UUID id;
 
     @Getter @Setter
     @ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
@@ -53,12 +54,15 @@ public class Chat {
     private LocalDateTime close_time;
 
     //Messages handling constructors
+    @Getter
     @OneToMany(
             mappedBy = "chat",
-            cascade = CascadeType.PERSIST,
+            cascade = {
+                    CascadeType.PERSIST,
+                    CascadeType.REMOVE
+            },
             orphanRemoval = true
     )
-    @Getter
     private List<Message> messages;
 
     //Message flow handling

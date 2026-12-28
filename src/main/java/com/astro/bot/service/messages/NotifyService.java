@@ -24,6 +24,11 @@ public class NotifyService {
     @Autowired
     private ReferenceValidation refValidation;
 
+    public Notification findById(Integer id) {
+        return notifyRepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Notification not found!"));
+    }
+
     public List<NotifyDTO> listAll() {
         return notifyRepo.findAll()
                 .stream()
