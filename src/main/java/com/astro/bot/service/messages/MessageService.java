@@ -19,7 +19,7 @@ public class MessageService {
     private ChatRepo chatRepo;
 
     @Transactional
-    private void addMessage(UUID chatId, List<MessageDTO> messages) {
+    public void addMessages(UUID chatId, List<MessageDTO> messages) {
         //Find Chat by id
         Chat chat = chatRepo.findById(chatId)
                 .orElseThrow(() -> new IllegalArgumentException("The chat could not be found!"));
@@ -46,5 +46,9 @@ public class MessageService {
                 chat.addMessage(newMessage);
             }
         });
+    }
+
+    public void removeMessages(UUID chatId, List<MessageDTO> ) {
+
     }
 }

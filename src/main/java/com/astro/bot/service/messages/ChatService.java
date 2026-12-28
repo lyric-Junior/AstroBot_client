@@ -137,6 +137,15 @@ public class ChatService {
         }
     }
 
+    public void changeStatus(UUID chatId, ChatStatus status) {
+
+        Chat chat = chatRepo.findById(chatId)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid data!"));
+
+        chat.setStatus(status);
+        chatRepo.save(chat);
+    }
+
     //Private conversion method
     private NotifyDTO converNoteDTO(Notification note) {
         NotifyDTO dto = new NotifyDTO();
