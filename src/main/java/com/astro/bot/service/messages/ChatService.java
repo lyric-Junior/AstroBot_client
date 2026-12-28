@@ -137,6 +137,13 @@ public class ChatService {
         }
     }
 
+    //Status changing
+    public void changeStatus(UUID chatId, ChatStatus status) {
+
+        //Verify if chat exists
+        Chat chat = findById(chatId);
+    }
+
     //Private conversion method
     private NotifyDTO converNoteDTO(Notification note) {
         NotifyDTO dto = new NotifyDTO();

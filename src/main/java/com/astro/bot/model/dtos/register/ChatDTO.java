@@ -1,6 +1,8 @@
 package com.astro.bot.model.dtos.register;
 
+import com.astro.bot.model.entitys.register.ChatStatus;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -15,6 +17,9 @@ public class ChatDTO {
     private UUID contactId;
 
     private Integer clientId;
+
+    @NotNull
+    private ChatStatus status;
 
     @Valid
     private List<MessageDTO> messages;

@@ -29,6 +29,10 @@ public class Message {
     private Chat chat;
 
     @Getter @Setter
+    @Enumerated(EnumType.STRING)
+    private MessageStatus
+
+    @Getter @Setter
     @ManyToOne(fetch = FetchType.LAZY)
     @Size(min = 1, max = 4096)
     private String message;

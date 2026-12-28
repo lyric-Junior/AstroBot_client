@@ -4,6 +4,7 @@ import com.astro.bot.model.entitys.primary.sample.ClientCt;
 import com.astro.bot.service.crypto.CryptoConverter;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.Setter;
@@ -12,6 +13,7 @@ import org.hibernate.annotations.SourceType;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "clientes")
@@ -38,14 +40,17 @@ public class Client {
     private Contact contact;
 
     @Getter @Setter
-    @NotBlank
-    @Column(nullable = false, length = 255)
+    @Column(length = 255)
     @Convert(converter = CryptoConverter.class)
     @Pattern(
             regexp = "^\\d{11}$",
             message = "CPF deve conter exatamente 11 dígitos"
     )
     private String cpf;
+
+    @Getter @Setter
+    @NotNull @NotBlank
+    private LocalDateTime birthday;
 
     @Getter @Setter
     @Column(nullable = false, length = 255)
@@ -57,7 +62,6 @@ public class Client {
     private String cnpj;
 
     @Getter @Setter
-    @NotBlank
     @Column(length = 50, nullable = false)
     private String email;
 

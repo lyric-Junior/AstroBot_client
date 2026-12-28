@@ -1,6 +1,8 @@
 package com.astro.bot.service.meta;
 
 import com.astro.bot.model.dtos.meta.*;
+import com.astro.bot.service.llm.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.core.JacksonException;
 
@@ -19,6 +21,9 @@ import java.util.HexFormat;
 @Service
 public class WebhookService {
 
+    @Autowired
+    private MessageEngine messageEngine;
+
     @Value("${meta.service.app-secret}")
     private String appSecret;
 
@@ -29,13 +34,13 @@ public class WebhookService {
     }
 
     @SneakyThrows
-    public boolean processWebhook(
+    public String processWebhook(
             byte[] payload,
             String signature
     ) throws JacksonException{
 
         if (!isValidSignature(payload, signature)) {
-            return false;
+            throw new IllegalArgumentException("Invalid signature!");
         }
 
         MetaWebhookDTO webhook = objectMapper.readValue(
@@ -43,7 +48,7 @@ public class WebhookService {
                 MetaWebhookDTO.class);
 
         if (webhook.entry() == null || webhook.entry().isEmpty()) {
-            return true;
+            throw new IllegalArgumentException("Null entry!");
         }
 
         for (MetaEntryDTO entry : webhook.entry()) {
@@ -58,11 +63,11 @@ public class WebhookService {
                 MetaValueDTO value = change.value();
 
                 for (MetaMessageDTO message : value.messages()) {
-                    processMessage(message);
+                    messageEngine.process(message);
                 }
             }
         }
-        return true;
+        return ("Processing message for ");
     }
 
     private boolean isValidSignature(
@@ -102,10 +107,5 @@ public class WebhookService {
         } catch (GeneralSecurityException | IllegalArgumentException e) {
             return false;
         }
-    }
-
-    private void processMessage(MetaMessageDTO messageDTO) {
-
-
     }
 }
