@@ -1,9 +1,9 @@
 package com.astro.bot.service.llm;
 
 import com.astro.bot.model.dtos.llm.GeneralContextDTO;
-import com.astro.bot.model.dtos.meta.MetaEntryDTO;
-import com.astro.bot.model.entitys.register.Chat;
-import com.astro.bot.respository.register.ChatRepo;
+import com.astro.bot.model.dtos.meta.message.MetaEntryDTO;
+import com.astro.bot.model.entitys.primary.register.Chat;
+import com.astro.bot.respository.primary.register.ChatRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

@@ -1,6 +1,5 @@
 package com.astro.bot.model.dtos.kanban;
 
-import com.astro.bot.model.dtos.notify.NotifyDTO;
 import com.astro.bot.model.entitys.kanban.primary.CardContent;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;

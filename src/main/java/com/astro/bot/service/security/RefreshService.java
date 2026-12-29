@@ -1,7 +1,7 @@
 package com.astro.bot.service.security;
 
-import com.astro.bot.model.entitys.security.RefreshToken;
-import com.astro.bot.respository.security.RefreshTokenRepo;
+import com.astro.bot.model.entitys.primary.security.RefreshToken;
+import com.astro.bot.respository.primary.security.RefreshTokenRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.BadCredentialsException;

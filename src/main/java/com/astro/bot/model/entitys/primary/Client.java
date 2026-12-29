@@ -1,7 +1,7 @@
 package com.astro.bot.model.entitys.primary;
 
 import com.astro.bot.model.entitys.primary.sample.ClientCt;
-import com.astro.bot.service.crypto.CryptoConverter;
+import com.astro.bot.service.security.crypto.CryptoConverter;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

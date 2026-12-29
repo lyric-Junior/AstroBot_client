@@ -1,12 +1,13 @@
 package com.astro.bot.service.meta;
 
-import com.astro.bot.model.dtos.meta.*;
-import com.astro.bot.service.llm.*;
+import com.astro.bot.model.dtos.meta.message.*;
+import com.astro.bot.model.dtos.meta.system.AccountAlertDTO;
+import com.astro.bot.service.primary.messages.engines.MessageEngine;
+import com.astro.bot.service.primary.messages.engines.SystemEngine;
 import org.springframework.beans.factory.annotation.Autowired;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.core.JacksonException;
 
-import lombok.SneakyThrows;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -24,6 +25,9 @@ public class WebhookService {
     @Autowired
     private MessageEngine messageEngine;
 
+    @Autowired
+    private SystemEngine systemEngine;
+
     @Value("${meta.service.app-secret}")
     private String appSecret;
 
@@ -33,7 +37,6 @@ public class WebhookService {
         this.objectMapper = objectMapper;
     }
 
-    @SneakyThrows
     public String processWebhook(
             byte[] payload,
             String signature
@@ -53,21 +56,22 @@ public class WebhookService {
 
         for (MetaEntryDTO entry : webhook.entry()) {
             if (entry.changes() == null) {
-                continue;
+
             }
 
             for (MetaChangeDTO change : entry.changes()) {
-                if (!"messages".equals(change.field())) {
-                    continue;
-                }
-                MetaValueDTO value = change.value();
 
-                for (MetaMessageDTO message : value.messages()) {
-                    messageEngine.process(message);
+                switch (change.field()) {
+
+                    case "messages" -> messageEngine.processMessage(change);
+                    case "account_alerts" -> systemEngine.processAlert(
+                            objectMapper.convertValue(change, AccountAlertDTO.class)
+                    );
+                    case ""
                 }
             }
         }
-        return ("Processing message for ");
+        return ("Processing message!");
     }
 
     private boolean isValidSignature(

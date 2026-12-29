@@ -1,6 +1,6 @@
 package com.astro.bot.model.entitys.primary;
 
-import com.astro.bot.model.entitys.register.Chat;
+import com.astro.bot.model.entitys.primary.register.Chat;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;

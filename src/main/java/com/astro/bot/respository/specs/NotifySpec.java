@@ -1,6 +1,6 @@
 package com.astro.bot.respository.specs;
 
-import com.astro.bot.model.entitys.notify.Notification;
+import com.astro.bot.model.entitys.primary.notify.Notification;
 import org.springframework.data.jpa.domain.Specification;
 
 public class NotifySpec {

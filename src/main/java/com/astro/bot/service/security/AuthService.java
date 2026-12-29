@@ -1,11 +1,11 @@
 package com.astro.bot.service.security;
 
-import com.astro.bot.model.dtos.security.LoginRequest;
-import com.astro.bot.model.dtos.security.LoginResponse;
+import com.astro.bot.model.dtos.primary.security.LoginRequest;
+import com.astro.bot.model.dtos.primary.security.LoginResponse;
 import com.astro.bot.model.entitys.primary.User;
-import com.astro.bot.model.entitys.security.RefreshToken;
+import com.astro.bot.model.entitys.primary.security.RefreshToken;
 import com.astro.bot.respository.primary.UserRepo;
-import com.astro.bot.respository.security.RefreshTokenRepo;
+import com.astro.bot.respository.primary.security.RefreshTokenRepo;
 import com.astro.bot.service.security.jwt.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;

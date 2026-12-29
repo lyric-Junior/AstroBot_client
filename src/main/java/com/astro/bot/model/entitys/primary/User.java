@@ -1,9 +1,9 @@
 package com.astro.bot.model.entitys.primary;
 
 import com.astro.bot.model.entitys.kanban.primary.Board;
-import com.astro.bot.model.entitys.notify.Notification;
+import com.astro.bot.model.entitys.primary.notify.Notification;
 import com.astro.bot.model.entitys.primary.sample.UserRole;
-import com.astro.bot.service.crypto.CryptoConverter;
+import com.astro.bot.service.security.crypto.CryptoConverter;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
