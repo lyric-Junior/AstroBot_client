@@ -3,7 +3,7 @@ package com.astro.bot.model.dtos.meta.message;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public record MetaChangeDTO(
+public record MessageChangeDTO(
         String field,
-        MetaValueDTO value
+        MessageValueDTO value
 ) {}

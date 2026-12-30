@@ -4,12 +4,15 @@ import com.astro.bot.model.dtos.primary.notify.ReferenceDTO;
 import com.astro.bot.model.entitys.primary.User;
 import com.astro.bot.model.entitys.primary.sample.UserRole;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
+import java.sql.Timestamp;
 import java.util.List;
 
 @Entity
@@ -22,6 +25,7 @@ public class Notification {
 
     @Getter @Setter
     @Size(min = 10, max = 40)
+    @NotNull @NotEmpty
     private String title;
 
     @Getter @Setter
@@ -33,7 +37,12 @@ public class Notification {
     private UserRole group;
 
     @Getter @Setter
+    @NotNull @NotEmpty
+    private Timestamp timestamp;
+
+    @Getter @Setter
     @Size(min = 15, max = 255)
+    @NotNull @NotEmpty
     private String description;
 
     @Getter @Setter
@@ -44,4 +53,8 @@ public class Notification {
     @Getter @Setter
     @Enumerated(value = EnumType.STRING)
     private NotifyType type;
+
+    @Getter @Setter
+    @OneToMany(mappedBy = "notification")
+    private List<NotificationRead> reads;
 }

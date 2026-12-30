@@ -1,4 +1,4 @@
-package com.astro.bot.service.primary.messages;
+package com.astro.bot.service.primary.messages.notify;
 
 import com.astro.bot.model.dtos.primary.notify.ReferenceDTO;
 import com.astro.bot.respository.kanban.BlockRepo;

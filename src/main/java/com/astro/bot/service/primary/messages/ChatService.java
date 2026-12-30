@@ -15,6 +15,7 @@ import com.astro.bot.model.entitys.primary.register.Message;
 import com.astro.bot.respository.primary.ClientRepo;
 import com.astro.bot.respository.primary.ContactRepo;
 import com.astro.bot.respository.primary.register.ChatRepo;
+import com.astro.bot.service.primary.messages.notify.NotifyService;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

@@ -2,10 +2,12 @@ package com.astro.bot.model.dtos.primary.notify;
 
 import com.astro.bot.model.entitys.primary.notify.NotifyType;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.sql.Timestamp;
 import java.util.List;
 
 @Getter @Setter
@@ -18,6 +20,9 @@ public class NotifyDTO {
 
     @NotNull
     private String title;
+
+    @NotNull @NotEmpty
+    private Timestamp timestamp;
 
     @Getter @Setter
     @NotNull

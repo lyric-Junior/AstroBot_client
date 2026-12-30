@@ -6,5 +6,5 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record MetaWebhookDTO(
         String object,
-        List<MetaEntryDTO> entry
+        List<MessageEntryDTO> entry
 ) {}

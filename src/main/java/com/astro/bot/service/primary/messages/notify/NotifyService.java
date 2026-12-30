@@ -1,12 +1,14 @@
-package com.astro.bot.service.primary.messages;
+package com.astro.bot.service.primary.messages.notify;
 
 import com.astro.bot.model.dtos.primary.notify.NotifyDTO;
 import com.astro.bot.model.entitys.primary.notify.Notification;
 import com.astro.bot.model.entitys.primary.User;
+import com.astro.bot.model.entitys.primary.notify.NotificationRead;
 import com.astro.bot.model.entitys.primary.sample.UserRole;
 import com.astro.bot.respository.kanban.*;
 import com.astro.bot.respository.primary.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -101,6 +103,33 @@ public class NotifyService {
 
         //PERSIST
         notifyRepo.save(notify);
+    }
+
+    //Mark as read
+    public void markAsRead(List<Integer> notifyIds) {
+
+        //Find all and then filter answer
+        List<Notification> dbObjs = notifyRepo.findAllById(notifyIds);
+
+        if (dbObjs.isEmpty()) {
+            throw new IllegalArgumentException("Invalid data!");
+        }
+
+        Integer userId = (Integer) SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getPrincipal();
+
+        User user = userRepo.findById(userId)
+                .orElseThrow(() -> new RuntimeException("The user could not be found!"));
+
+        dbObjs.forEach(obj -> {
+            NotificationRead read = new NotificationRead();
+
+            read.setNotification(obj);
+            read.setUser(user);
+
+        });
     }
 
     private NotifyDTO convertDTO(Notification notify) {

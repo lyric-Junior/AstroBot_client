@@ -1,9 +1,8 @@
 package com.astro.bot.service.meta;
 
 import com.astro.bot.model.dtos.meta.message.*;
-import com.astro.bot.model.dtos.meta.system.AccountAlertDTO;
-import com.astro.bot.service.primary.messages.engines.MessageEngine;
-import com.astro.bot.service.primary.messages.engines.SystemEngine;
+import com.astro.bot.service.primary.engines.MessageEngine;
+import com.astro.bot.service.primary.engines.SystemEngine;
 import org.springframework.beans.factory.annotation.Autowired;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.core.JacksonException;
@@ -54,20 +53,18 @@ public class WebhookService {
             throw new IllegalArgumentException("Null entry!");
         }
 
-        for (MetaEntryDTO entry : webhook.entry()) {
+        for (MessageEntryDTO entry : webhook.entry()) {
             if (entry.changes() == null) {
-
+                continue;
             }
 
-            for (MetaChangeDTO change : entry.changes()) {
+            for (MessageChangeDTO change : entry.changes()) {
 
                 switch (change.field()) {
 
                     case "messages" -> messageEngine.processMessage(change);
-                    case "account_alerts" -> systemEngine.processAlert(
-                            objectMapper.convertValue(change, AccountAlertDTO.class)
-                    );
-                    case ""
+                    case "account_alerts" -> systemEngine.processAlert(entry);
+                    case "account_review_update" -> systemEngine.processReview(entry);
                 }
             }
         }

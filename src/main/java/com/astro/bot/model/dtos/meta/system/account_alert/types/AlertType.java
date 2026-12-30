@@ -1,4 +1,4 @@
-package com.astro.bot.model.dtos.meta.system.types;
+package com.astro.bot.model.dtos.meta.system.account_alert.types;
 
 public enum AlertType {
     INCREASED_CAPABILITIES_ELIGIBILITY_DEFERRED,

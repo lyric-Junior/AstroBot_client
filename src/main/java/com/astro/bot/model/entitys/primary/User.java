@@ -2,6 +2,7 @@ package com.astro.bot.model.entitys.primary;
 
 import com.astro.bot.model.entitys.kanban.primary.Board;
 import com.astro.bot.model.entitys.primary.notify.Notification;
+import com.astro.bot.model.entitys.primary.notify.NotificationRead;
 import com.astro.bot.model.entitys.primary.sample.UserRole;
 import com.astro.bot.service.security.crypto.CryptoConverter;
 import jakarta.persistence.*;
@@ -62,4 +63,8 @@ public class User {
     @Getter @Setter
     @OneToMany(mappedBy = "owner", cascade = CascadeType.PERSIST)
     private List<Notification> notifications;
+
+    @Getter @Setter
+    @OneToMany(mappedBy = "user")
+    private List<NotificationRead> reads;
 }

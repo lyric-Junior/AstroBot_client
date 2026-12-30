@@ -4,10 +4,9 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public record MetaMetadataDTO(
-        @JsonProperty("display_phone_number")
-        String displayPhoneNumber,
+public record MessageContactsDTO(
+        MessageProfileDTO profile,
 
-        @JsonProperty("phone_number_id")
-        String phoneNumberId
+        @JsonProperty("wa_id")
+        String waId
 ) {}
