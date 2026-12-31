@@ -1,12 +1,11 @@
 package com.astro.bot.service.primary.messages.notify;
 
 import com.astro.bot.model.dtos.primary.notify.NotifyDTO;
-import com.astro.bot.model.entitys.primary.notify.Notification;
+import com.astro.bot.model.entitys.primary.notify.*;
 import com.astro.bot.model.entitys.primary.User;
-import com.astro.bot.model.entitys.primary.notify.NotificationRead;
 import com.astro.bot.model.entitys.primary.sample.UserRole;
-import com.astro.bot.respository.kanban.*;
-import com.astro.bot.respository.primary.UserRepo;
+import com.astro.bot.repository.primary.UserRepo;
+import com.astro.bot.repository.primary.notify.NotificationRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;

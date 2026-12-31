@@ -1,4 +1,4 @@
-package com.astro.bot.respository.primary.register;
+package com.astro.bot.repository.primary.register;
 
 import com.astro.bot.model.entitys.primary.register.Chat;
 import org.springframework.data.jpa.repository.JpaRepository;

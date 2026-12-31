@@ -42,11 +42,10 @@ public class Client {
     @Getter @Setter
     @Column(length = 255)
     @Convert(converter = CryptoConverter.class)
-    @Pattern(
-            regexp = "^\\d{11}$",
-            message = "CPF deve conter exatamente 11 dígitos"
-    )
     private String cpf;
+
+    @Getter @Setter
+    private String cpfHash;
 
     @Getter @Setter
     @NotNull @NotBlank

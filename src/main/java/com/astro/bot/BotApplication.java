@@ -1,7 +1,7 @@
 package com.astro.bot;
 
-import com.astro.bot.respository.kanban.NotificationRepo;
-import com.astro.bot.respository.primary.register.ChatRepo;
+import com.astro.bot.repository.primary.notify.NotificationRepo;
+import com.astro.bot.repository.primary.register.ChatRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

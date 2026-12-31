@@ -36,7 +36,7 @@ public class SystemEngine {
             if (change == null || change.getField() != "account_alerts") {
                 continue;
             }
-            createNotify(change.getValue());
+            //createNotify(change.getValue());
         }
     }
 
@@ -54,22 +54,4 @@ public class SystemEngine {
 
         }
     }
-
-    private void accountNotify(AccountAlertValueDTO value) {
-
-        //Create notification
-        NotifyDTO dto = new NotifyDTO();
-
-        dto.setTitle();
-        dto.setDescription(value.getAlertInfo().getAlertDescription());
-        dto.setTimestamp(Timestamp.from(Instant.now()));
-
-        switch (value.getAlertInfo().getAlertSeverity()) {
-            case WARNING -> dto.setType(NotifyType.WARNING);
-            case CRITICAL -> dto.setType(NotifyType.CRITICAL);
-            default -> dto.setType(NotifyType.INFORMATIONAL);
-        }
-        notifyService.notifyAllGroup(dto, UserRole.DEVELOPER);
-    }
-
 }

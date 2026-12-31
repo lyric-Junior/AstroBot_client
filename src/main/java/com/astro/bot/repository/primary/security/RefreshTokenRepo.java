@@ -1,4 +1,4 @@
-package com.astro.bot.respository.primary.security;
+package com.astro.bot.repository.primary.security;
 
 import com.astro.bot.model.entitys.primary.security.RefreshToken;
 import org.springframework.data.jpa.repository.JpaRepository;

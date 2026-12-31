@@ -4,7 +4,7 @@ import com.google.crypto.tink.DeterministicAead;
 import com.google.crypto.tink.InsecureSecretKeyAccess;
 import com.google.crypto.tink.KeysetHandle;
 import com.google.crypto.tink.TinkJsonProtoKeysetFormat;
-import com.google.crypto.tink.daead.DeterministicAeadConfig;
+import com.google.crypto.tink.daead.DeterministicAeadConfig2026;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -28,14 +28,18 @@ public class CryptoService {
 
         this.prefix = prefix;
 
-        DeterministicAeadConfig.register();
+        var configuration = DeterministicAeadConfig2026.get();
 
         KeysetHandle handle = TinkJsonProtoKeysetFormat.parseKeyset(
                 keysetJson,
+                configuration,
                 InsecureSecretKeyAccess.get()
         );
 
-        this.daead = handle.getPrimitive(DeterministicAead.class);
+        this.daead = handle.getPrimitive(
+                configuration,
+                DeterministicAead.class
+        );
     }
 
     public String encrypt(String value) {

@@ -1,4 +1,4 @@
-package com.astro.bot.respository.specs;
+package com.astro.bot.repository.specs;
 
 import com.astro.bot.model.entitys.primary.notify.Notification;
 import org.springframework.data.jpa.domain.Specification;

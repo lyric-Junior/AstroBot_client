@@ -1,4 +1,4 @@
-package com.astro.bot.respository.primary;
+package com.astro.bot.repository.primary;
 
 import com.astro.bot.model.entitys.primary.User;
 import com.astro.bot.model.entitys.primary.sample.UserRole;

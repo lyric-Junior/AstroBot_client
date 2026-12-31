@@ -1,8 +1,8 @@
 package com.astro.bot.service.primary;
 
 import com.astro.bot.model.entitys.primary.User;
-import com.astro.bot.respository.primary.UserRepo;
-import com.astro.bot.respository.specs.UserSpec;
+import com.astro.bot.repository.primary.UserRepo;
+import com.astro.bot.repository.specs.UserSpec;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;

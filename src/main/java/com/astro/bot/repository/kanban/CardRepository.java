@@ -1,4 +1,4 @@
-package com.astro.bot.respository.kanban;
+package com.astro.bot.repository.kanban;
 
 import com.astro.bot.model.entitys.kanban.primary.Card;
 import com.astro.bot.model.entitys.primary.notify.NotifyType;

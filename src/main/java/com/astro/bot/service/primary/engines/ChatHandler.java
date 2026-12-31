@@ -1,9 +1,8 @@
 package com.astro.bot.service.primary.engines;
 
-import com.astro.bot.model.dtos.llm.ModelAnswerRequest;
 import com.astro.bot.model.dtos.meta.message.received.MetaReceivedMessageDTO;
 import com.astro.bot.model.entitys.primary.register.Chat;
-import com.astro.bot.respository.primary.register.ChatRepo;
+import com.astro.bot.repository.primary.register.ChatRepo;
 import com.astro.bot.service.primary.messages.notify.NotifyService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,7 +19,7 @@ public class ChatHandler {
     @Autowired
     private NotifyService notifyService;
 
-    public ModelAnswerRequest answerMessage(MetaReceivedMessageDTO dto) {
+    public String answerMessage(MetaReceivedMessageDTO dto) {
         List<Chat> chatList = chatRepo.findByContactId(UUID.fromString(dto.from()));
 
         chatList.forEach(register -> {
@@ -36,5 +35,6 @@ public class ChatHandler {
                 }
             }
         });
+        return ("Not done yet!");
     }
 }

@@ -1,4 +1,4 @@
-package com.astro.bot.respository.kanban;
+package com.astro.bot.repository.kanban;
 
 import com.astro.bot.model.entitys.kanban.elements.Block;
 import org.springframework.data.jpa.repository.JpaRepository;

@@ -1,4 +1,4 @@
-package com.astro.bot.respository.specs;
+package com.astro.bot.repository.specs;
 
 import com.astro.bot.model.entitys.primary.Client;
 import org.springframework.data.jpa.domain.Specification;
@@ -23,12 +23,5 @@ public class ClientSpec {
                         root.join("contact").get("number"),
                         "%" + number + "%"
                 );
-    }
-
-    public static Specification<Client> cpfContains(String cpf) {
-        return (root, query, cb) ->
-                cb.like(
-                        cb.lower(root.get("cpf")),
-                        "%" + cpf + "%");
     }
 }

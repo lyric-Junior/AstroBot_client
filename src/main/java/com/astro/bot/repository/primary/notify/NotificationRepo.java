@@ -1,4 +1,4 @@
-package com.astro.bot.respository.kanban;
+package com.astro.bot.repository.primary.notify;
 
 import com.astro.bot.model.entitys.primary.notify.Notification;
 import org.springframework.data.jpa.repository.JpaRepository;
